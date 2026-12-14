@@ -5,12 +5,12 @@ const CONFIG = {
   // מספר הטלפון להצגה בראש הדף ובתחתית. למשל: 050-1234567
   phoneDisplay: "054-2559279",
   // השם של הדף בכתובת, כדי לזהות מעבר פנימי לעמוד הפרטיות
-  sitePath: "/atgar-30-yamim/",
+  sitePath: "/tochnit-8-shavuot/",
 };
 
 document.documentElement.classList.add("js");
 
-/* מספרים כמו "1-4" או "ב-30" לא נשברים בין שורות */
+/* מספרים כמו "1-4" או "ב-8" לא נשברים בין שורות */
 (() => {
   const pattern = /([בלמהו]?-?\d+(?:[.,]\d+)?-\d+(?:[.,]\d+)?|[בלמהו]-\d+(?:[.,]\d+)?)/g;
   const walker = document.createTreeWalker(document.getElementById("main"), NodeFilter.SHOW_TEXT);
@@ -189,7 +189,7 @@ if (form) {
 
     const v = (n) => form.elements[n].value;
     const message =
-      `היי אירן, מילאתי את שאלון ההתאמה לאתגר 30 יום 🙂\n` +
+      `היי אירן, מילאתי את שאלון ההתאמה לתוכנית 8 שבועות 🙂\n` +
       `שמי ${name}.\n` +
       `המטרה שלי: לרדת ${v("goal")}\n` +
       `הכי קשה לי: ${v("hard")}\n` +
