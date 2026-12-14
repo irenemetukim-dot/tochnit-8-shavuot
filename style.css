@@ -1264,3 +1264,4 @@ dialog.policy::backdrop { background: rgba(30, 15, 22, .6); }
 .quiz__top[hidden], .quiz__bar[hidden] { display: none; }
 .quiz .dd-box { margin-top: 6px; }
 .hero__sub { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.05rem, .98rem + .4vw, 1.3rem); line-height: 1.5; color: var(--berry-deep); max-width: 30em; margin: 0; text-wrap: balance; }
+.hero__promise-small { display: block; margin-top: 8px; font-size: .5em; font-weight: 500; letter-spacing: 0; color: var(--muted); }
