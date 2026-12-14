@@ -6,6 +6,8 @@ const CONFIG = {
   phoneDisplay: "054-2559279",
   // השם של הדף בכתובת, כדי לזהות מעבר פנימי לעמוד הפרטיות
   sitePath: "/tochnit-8-shavuot/",
+  // מפתח לשמירת התשובות בדפדפן בין השאלון לדף התודה
+  quizKey: "quiz-8w",
 };
 
 document.documentElement.classList.add("js");
@@ -198,39 +200,76 @@ if (form) {
       `החלטה: ${v("decide")}\n` +
       `מתי להתחיל: ${v("when")}`;
 
-    const base = CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : "https://wa.me/";
-    const url = `${base}?text=${encodeURIComponent(message)}`;
 
-    steps.forEach((s) => { s.hidden = true; });
-    top.hidden = true;
-    bar.hidden = true;
-    done.hidden = false;
-    done.querySelector(".js-wa-link").href = url;
-    done.focus();
+    // התשובות נשמרות רק בדפדפן שלה (sessionStorage, עד שהלשונית נסגרת), כדי שדף התודה
+    // יוכל לפתוח את הוואטסאפ עם ההודעה. שום דבר לא נשלח לשרת ולא נשמר באתר.
+    const leadId = "q8w-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    try { sessionStorage.setItem(CONFIG.quizKey, JSON.stringify({ message, leadId })); } catch (err) { /* */ }
+    window.location.href = "thank-you.html";
+  });
+}
 
-    // פיקסל מטא: אירוע "יצירת קשר" אחד לכל שליחה תקינה של השאלון.
-    // זה לא ליד מאומת: עדיין לא ידוע אם ההודעה נשלחה בוואטסאפ.
-    // בלי שום פרט מהשאלון (שם/תשובות) - רק שם האירוע.
-    // המעבר לוואטסאפ מחכה עד שהאירוע יצא למטא (לכל היותר 0.7 שניות),
-    // כי בטלפון וואטסאפ נפתח מיד כאפליקציה והדף "קופא" לפני שהאירוע נשלח.
+/* ===== דף התודה: אירוע ליד בפיקסל, ואז פתיחת הוואטסאפ עם התשובות ===== */
+if (document.body.classList.contains("page-thanks")) {
+  const base = CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : "https://wa.me/";
+  const sendBtn = document.querySelector(".js-wa-send");
+  const autoNote = document.querySelector(".js-wa-auto");
+  let data = null;
+  try { data = JSON.parse(sessionStorage.getItem(CONFIG.quizKey)); } catch (err) { /* */ }
+
+  if (!data || !data.message || !data.leadId) {
+    // כניסה ישירה לדף, בלי שאלון: אין ליד ואין פתיחה אוטומטית
+    if (sendBtn) sendBtn.href = `${base}?text=${encodeURIComponent("היי אירן, אשמח לשמוע על תוכנית 8 שבועות")}`;
+  } else {
+    const url = `${base}?text=${encodeURIComponent(data.message)}`;
+    if (sendBtn) sendBtn.href = url;
+    const sentKey = "lead_sent_" + data.leadId;
+    let alreadySent = false;
+    try { alreadySent = !!localStorage.getItem(sentKey); } catch (err) { /* */ }
+
     let left = false;
-    const goToWhatsApp = () => { if (!left) { left = true; window.location.href = url; } };
+    const goToWhatsApp = () => {
+      if (left) return;
+      left = true;
+      if (autoNote) autoNote.hidden = false;
+      window.location.href = url;
+    };
 
-    if (!form.dataset.contactSent && typeof window.fbq === "function") {
-      form.dataset.contactSent = "1";
-      try {
-        const po = new PerformanceObserver((list) => {
-          if (list.getEntries().some((en) => /facebook\.com\/tr/.test(en.name) && /ev=Contact/.test(en.name))) {
-            po.disconnect();
+    if (alreadySent) {
+      // רענון או חזרה מהוואטסאפ: לא סופרים שוב ולא פותחים שוב
+    } else {
+      // פיקסל מטא: אירוע "ליד" אחד לכל שאלון שהושלם (מזהה ייחודי כדי שלא ייספר פעמיים).
+      // בלי שום פרט מהשאלון (שם/תשובות) - רק שם האירוע.
+      // הפיקסל קיים רק אחרי אישור עוגיות. אם עוד לא אישרה, מחכים כמה שניות, ואם לא - ממשיכים בלי ליד.
+      const fireLead = () => {
+        try { localStorage.setItem(sentKey, "1"); } catch (err) { /* */ }
+        try {
+          const po = new PerformanceObserver((list) => {
+            if (list.getEntries().some((en) => /facebook\.com\/tr/.test(en.name) && /ev=Lead/.test(en.name))) {
+              po.disconnect();
+              setTimeout(goToWhatsApp, 300);
+            }
+          });
+          po.observe({ type: "resource" });
+        } catch (err) { /* דפדפן ישן: נשען על הטיימר */ }
+        window.fbq("track", "Lead", { content_name: "תוכנית 8 שבועות" }, { eventID: data.leadId });
+        setTimeout(goToWhatsApp, 1500);
+      };
+      if (typeof window.fbq === "function") {
+        fireLead();
+      } else {
+        // אין עדיין אישור עוגיות: בודקים כל חצי שנייה, עד 6 שניות
+        let tries = 0;
+        const timer = setInterval(() => {
+          tries++;
+          if (typeof window.fbq === "function") { clearInterval(timer); fireLead(); }
+          else if (tries >= 12) {
+            clearInterval(timer);
+            try { localStorage.setItem(sentKey, "1"); } catch (err) { /* */ }
             goToWhatsApp();
           }
-        });
-        po.observe({ type: "resource" });
-      } catch (err) { /* דפדפן ישן: נשען על הטיימר */ }
-      window.fbq("track", "Contact");
-      setTimeout(goToWhatsApp, 700);
-    } else {
-      goToWhatsApp();
+        }, 500);
+      }
     }
-  });
+  }
 }
