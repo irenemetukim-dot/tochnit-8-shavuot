@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>תוכנית 8 שבועות | אירן אלקבץ</title>
-<meta name="description" content="8 שבועות של ליווי צמוד בוואטסאפ, תפריט שמותאם ליום שלך, סל מוצרים מלא, ערכת אפייה ומעקב משקל. מתחילות אחרי שאלון התאמה קצר.">
+<meta name="description" content="8 שבועות של ליווי צמוד בוואטסאפ, תפריט שמותאם ליום שלך, אוכל אמיתי וקינוחים עשירים בחלבון, סל מוצרים מלא וערכת אפייה. מתחילות אחרי שאלון התאמה קצר.">
 <meta property="og:title" content="תוכנית 8 שבועות עם אירן אלקבץ">
-<meta property="og:description" content="במיוחד לאמהות עסוקות: איך לרדת עד 8 ק״ג ב-8 שבועות בלבד, מבלי לוותר על האוכל שאת אוהבת, עם 30 יום החזר כספי.">
-<meta property="og:image" content="images/irene-hero.jpg">
-<meta name="theme-color" content="#F7F0E8">
+<meta property="og:description" content="אוהבת לאכול? לא מוכנה לוותר על מתוקים? גם אני לא. 8 שבועות של תזונה מאוזנת, אוכל אמיתי, קינוחים טעימים וליווי אישי.">
+<meta property="og:image" content="images/hero/hero.jpg">
+<meta name="theme-color" content="#FBF6F1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<!-- העיצוב החדש (15.12.2026): נטען אחרי style.css ודורס אותו. דף התודה ומדיניות הפרטיות נשארים עם style.css בלבד -->
+<link rel="stylesheet" href="redesign.css">
 <!-- הפיקסל של מטא נטען רק אחרי אישור עוגיות (consent.js) -->
 <script src="consent.js"></script>
 </head>
-<body>
+<body class="r">
 
 <!-- אייקונים -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -38,6 +40,13 @@
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.2c2.6.1 4.5 1.8 5 4.8"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7M9 11h5"/></symbol>
+    <symbol id="i-whisk" viewBox="0 0 24 24"><path d="M14 10 21 3"/><path d="M14 10c-3.5-3.5-8.5-4.5-10-3s-.5 6.5 3 10 8.5 4.5 10 3 .5-6.5-3-10Z"/><path d="M8.5 8.5c1.5 2.5 4 5 6.5 6.5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 8l4 4 3-2 5 5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8Z"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 8v5M8 10.5h5"/></symbol>
   </defs>
 </svg>
 
@@ -65,612 +74,288 @@
 
 <main id="main">
 
-<!-- ============ הירו ============ -->
-<section class="hero" id="top">
-  <div class="wrap hero__grid">
-    <p class="hero__claim">במיוחד לאמהות עסוקות שאין להן זמן או חשק לחיות במכון הכושר או לספור קלוריות...</p>
-
-    <h1 class="hero__promise">איך לרדת עד 8 ק"ג ב-8 שבועות בלבד, מבלי לוותר על האוכל שאת אוהבת <span class="hero__promise-small">עם 30 יום החזר כספי</span></h1>
-
-    <p class="hero__sub">בלי לעשות דקה אחת של ספורט, בלי לעמוד כל היום במטבח, בלי לשנות את שגרת היום יום שלכן.</p>
-
-    <div class="hero__media">
-      <figure class="hero__photo media" data-label="תמונה של אירן">
-        <img src="images/irene-hero.jpg" alt="אירן אלקבץ" onerror="this.parentElement.classList.add('is-missing')">
-        <span class="media__ph" aria-hidden="true">תמונה של אירן<br><small>images/irene-hero.jpg</small></span>
-        <figcaption class="status-chip">
-          <span class="status-chip__dot" aria-hidden="true"></span>
-          אירן איתך בוואטסאפ, לאורך כל 8 השבועות
-        </figcaption>
-      </figure>
-      <figure class="hero__proof shot">
-        <img src="images/testimonial-2-top.jpg" alt="צילום מסך משיחה עם משתתפת: בוקר!! פחות חצי ק&quot;ג. איזה כיף. ואירן עונה: הופההה!!! אמרתי לך, זה קורה, צריך פשוט סבלנות. אלופה">
-      </figure>
-    </div>
-    <p class="disclaimer disclaimer--official">כל ההפניות לבקרת משקל קשורות לתוכנית ניהול משקל של הרבלייף, הכוללת, בין היתר, תזונה מאוזנת, פעילות גופנית קבועה, שתיית נוזלים מספקת בכל יום, תוספי תזונה אם צריך ומנוחה נאותה. תוצאות אישיות עשויות להשתנות.</p>
-
-    <p class="hero__body">אצלי את לא מקבלת תפריט ונשלחת להתמודד לבד.<br>
-    אנחנו בונות אותו יחד סביב היום שלך,<br>
-    ואני איתך לאורך 8 שבועות מלאים.</p>
-
-    <div class="hero__cta cta-block">
-      <a class="btn" href="#form">אני רוצה לבדוק אם זה מתאים לי</a>
-      <p class="cta-note">שאלון התאמה קצר, בערך דקה. בלי תשלום באתר</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ קצר ולעניין ============ -->
-<section class="section section--paper" id="facts" aria-labelledby="facts-title">
-  <div class="wrap">
-    <h2 class="h2" id="facts-title">קצר ולעניין: כל מה שצריך לדעת</h2>
-
-    <div class="facts">
-      <article class="fact">
-        <svg class="fact__icon" aria-hidden="true"><use href="#i-bowl"/></svg>
-        <h3 class="fact__q">מה זה כולל?</h3>
-        <p>8 שבועות של שגרת אכילה מסודרת.<br>5 ארוחות ביום: תחליפי ארוחה מאוזנים וגם אוכל רגיל.<br>ואני מלווה אותך אישית לאורך כל הדרך.</p>
-      </article>
-      <article class="fact">
-        <svg class="fact__icon" aria-hidden="true"><use href="#i-chat"/></svg>
-        <h3 class="fact__q">איך זה עובד?</h3>
-        <p>ממלאת שאלון התאמה קצר.<br>אני עוברת על התשובות וחוזרת אלייך לשיחת התאמה אישית.<br>ואם זה מתאים, אני בונה איתך תפריט לפי סדר היום שלך.</p>
-      </article>
-      <article class="fact">
-        <svg class="fact__icon" aria-hidden="true"><use href="#i-gift"/></svg>
-        <h3 class="fact__q">מה את מקבלת?</h3>
-        <p>סל מוצרים מלא ל-8 שבועות, כולל ערכת אפייה לקינוחים עשירים בחלבון.<br>במתנה: גישה לאתר המתכונים שלי, עם מעל 50 מתכונים.<br>וגם ליווי צמוד וקבוצה סגורה.</p>
-      </article>
-      <article class="fact">
-        <svg class="fact__icon" aria-hidden="true"><use href="#i-calendar"/></svg>
-        <h3 class="fact__q">מתי זה מתחיל?</h3>
-        <p>לא צריך לחכות למחזור.<br>מתחילות אחרי שיחת ההתאמה,<br>ברגע שהמוצרים מגיעים אלייך הביתה.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ תוצאות + המלצות ============ -->
-<section class="result" id="stories" aria-labelledby="result-title">
-  <div class="wrap">
-    <h2 class="result__title" id="result-title">
-      <span class="result__num">8 שבועות</span>
-      <span class="result__label">מספיק זמן כדי שהשגרה החדשה תהיה שלך</span>
-    </h2>
-
-    <h3 class="h3 proof__title">מה כותבות לי הבנות</h3>
-    <div class="proof">
-      <figure class="shot">
-        <img src="images/result-group.jpg" alt="צילום מסך מהקבוצה: פעם ראשונה שלי גם במרתון וגם בתוכנית בכלל, ירדתי ב-10 ימים 2.5 ק&quot;ג" loading="lazy">
-      </figure>
-      <figure class="shot">
-        <img src="images/testimonial-1.jpg" alt="צילום מסך מהקבוצה: היי, ירדתי בעשרה ימים 2.1 ק&quot;ג, ו-6 ק&quot;ג בחודש וחצי מאז שהצטרפתי להרבלייף. המרתון פיקס אותי, התחרות מדרבנת. תודה לאירן המדהימה" loading="lazy">
-      </figure>
-      <figure class="ba">
-        <img src="images/participant-before-after-1.jpg" alt="משתתפת לפני ואחרי: 5 ק&quot;ג בחודש וחצי" loading="lazy">
-        <figcaption>5 ק"ג בחודש וחצי</figcaption>
-      </figure>
-      <figure class="ba">
-        <img src="images/participant-reut.jpg" alt="רעות לפני ואחרי: 3.5 ק&quot;ג בחודש וחצי, חזרה למשקל של לפני הלידה" loading="lazy">
-        <figcaption>3.5 ק"ג בחודש וחצי. חזרה למשקל של לפני הלידה</figcaption>
-      </figure>
-      <figure class="ba">
-        <img src="images/participant-before-after-3.jpg" alt="משתתפת לפני ואחרי: 28 ק&quot;ג בשנה" loading="lazy">
-        <figcaption>28 ק"ג בשנה</figcaption>
-      </figure>
-      <figure class="shot proof__beyond">
-        <figcaption class="proof__beyond-cap">ויש תוצאות שלא רואים על המשקל:</figcaption>
-        <img src="images/testimonial-3.jpg" alt="צילום מסך מהקבוצה: הבן שלי אמר שהתחלתי להתלבש יפה" loading="lazy">
-      </figure>
+<!-- ============ 1. פתיחה ============ -->
+<section class="r-hero" id="top">
+  <div class="wrap r-hero__grid">
+    <div class="r-hero__head">
+      <h1 class="r-hero__title">אוהבת לאכול? <span>לא מוכנה לוותר על מתוקים?</span> <em>גם אני לא.</em></h1>
     </div>
 
-    <p class="disclaimer disclaimer--official">כל ההפניות לבקרת משקל קשורות לתוכנית ניהול משקל של הרבלייף, הכוללת, בין היתר, תזונה מאוזנת, פעילות גופנית קבועה, שתיית נוזלים מספקת בכל יום, תוספי תזונה אם צריך ומנוחה נאותה. תוצאות אישיות עשויות להשתנות.</p>
-    <p class="disclaimer">התוצאות הן של משתתפות שליוויתי, באתגר הקצר ובתהליכים ארוכים יותר</p>
-
-    <div class="cta-block cta-block--center">
-      <a class="btn" href="#form">אני רוצה לבדוק אם זה מתאים לי</a>
-      <p class="cta-note">שאלון התאמה קצר, בערך דקה. בלי תשלום באתר</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ הזדהות ============ -->
-<section class="section" id="you" aria-labelledby="you-title">
-  <div class="wrap split">
-    <div class="split__text prose">
-      <h2 class="h2" id="you-title">אם הגעת לפה, אני מנחשת שאת מכירה את זה</h2>
-      <p>כל היום את מחזיקה יפה. ואז מגיע הערב.<br>
-      הבית סוף סוף נרגע.<br>
-      ואת מוצאת את עצמך בולסת מול המקרר או מגירת החטיפים.<br>
-      לא מרעב. פשוט כי אחרי כל היום הארוך שעבר עלייך, ״מגיע לך להתפנק קצת״…</p>
-      <p>ואז שוב אותה הבטחה לעצמך: "ממחר דיאטה".<br>
-      אבל היום רץ.<br>
-      אין לך דקה לאכול כמו שצריך.<br>
-      את לוקחת קפה או משהו קטן על הדרך, ושוב מגיע הערב והפלישה למקרר.</p>
-
-    </div>
-
-    <div class="chat js-chat" aria-labelledby="chat-title">
-      <p class="chat__head" id="chat-title">
-        <span class="chat__avatar media" aria-hidden="true"><img src="images/irene-avatar.jpg" alt="" onerror="this.parentElement.classList.add('is-missing')"><span class="media__ph">א</span></span>
-        אלה המשפטים שאני מקבלת הכי הרבה:
-      </p>
-      <ul class="chat__list">
-        <li class="bubble bubble--in" style="--i:0">"הנשנושים בערב הורסים לי הכל"</li>
-        <li class="bubble bubble--in" style="--i:1">"יש לי חשק מטורף למתוק"</li>
-        <li class="bubble bubble--in" style="--i:2">"אני כמעט לא שותה מים"</li>
-        <li class="bubble bubble--in" style="--i:3">"אין לי זמן לאכול מסודר"</li>
-        <li class="bubble bubble--in" style="--i:4">"ירדתי בעבר, והכל חזר"</li>
-        <li class="bubble bubble--in" style="--i:5">"ניסיתי הכל, ולבד אני לא מצליחה"</li>
-        <li class="bubble bubble--out" style="--i:6">אם מצאת את עצמך אפילו במשפט אחד, את לא לבד.<br>
-        זה לא אומר שאין לך כוח רצון.<br>
-        זה אומר שעד היום השאירו אותך לבד להתמודד עם זה.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ למה זה לא החזיק ============ -->
-<section class="section section--sage" id="why" aria-labelledby="why-title">
-  <div class="wrap">
-    <div class="prose prose--center">
-      <h2 class="h2" id="why-title">"ניסיתי כבר הכל." אני יודעת. ויש לזה סיבה.</h2>
-      <h3 class="h3">קיבלת תפריט, ונשלחת להתמודד לבד</h3>
-      <p>רוב הדיאטות נגמרות באותה נקודה.<br>
-      מישהו נותן לך דף ומאחל לך בהצלחה.<br>
-      ואת נשארת לבד מול הערב הראשון שקשה בו.</p>
-    </div>
-
-    <div class="tried" role="list" aria-label="מה ניסית עד היום">
-      <div class="slip" role="listitem">
-        <p class="slip__title">דיאטת כסאח?</p>
-        <p>מחזיקה כמה שבועות.<br>ואז החיים חוזרים, והמשקל איתם.</p>
-      </div>
-      <div class="slip" role="listitem">
-        <p class="slip__title">תפריט מודפס?</p>
-        <p>נראה מעולה על הנייר.<br>רק שהוא לא מכיר את היום שלך.</p>
-      </div>
-      <div class="slip" role="listitem">
-        <p class="slip__title">"מיום ראשון אני מתחילה", לבד?</p>
-        <p>מחזיק עד הרגע שקשה.<br>ואז אין לך על מי להישען.</p>
-      </div>
-    </div>
-
-    <p class="statement">לא נכשלת. פשוט השאירו אותך לבד.</p>
-
-    <div class="prose prose--center">
-      <h3 class="h3">וזה נכון גם אם כבר ניסית שייקים</h3>
-      <p>אולי שתית וירדת.<br>
-      ואז הפסקת, והכל חזר.<br>
-      כי שייק לבד הוא לא תוכנית.<br>
-      בלי שגרה ובלי ליווי, קל מאוד לחזור אחורה.</p>
-      <p class="lead">מה שחסר לך זה לא עוד תפריט.<br>
-      חסרה לך שגרה שמתאימה ליום שלך.<br>
-      ומישהי שנמצאת שם ברגע שקשה.</p>
-    </div>
-
-    <div class="cta-block cta-block--center">
-      <a class="btn" href="#form">אני רוצה לבדוק אם זה מתאים לי</a>
-      <p class="cta-note">שאלון התאמה קצר, בערך דקה. בלי תשלום באתר</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ על אירן ============ -->
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap about">
-    <div class="about__main">
-    <div class="about__intro">
-      <h2 class="about__title" id="about-title">
-        <span class="about__hello">נעים להכיר</span>
-        <span class="about__name">אירן אלקבץ</span>
-      </h2>
-      <figure class="about__photo media">
-        <img src="images/irene-about.jpg" alt="אירן אלקבץ" onerror="this.parentElement.classList.add('is-missing')">
-        <span class="media__ph" aria-hidden="true">תמונה של אירן<br><small>images/irene-about.jpg</small></span>
-      </figure>
-    </div>
-
-    <div class="about__story prose">
-      <h3 class="h3">אני יודעת איך זה מרגיש, כי הייתי בדיוק שם</h3>
-      <p>אני אמא.<br>
-      הבן הקטן שלי הוא ילד עם צרכים מיוחדים.<br>
-      שנה וחצי אחרי שהוא נולד, כשקיבלנו את האבחון על המצב שלו, כל החיים שלי השתנו, וכמובן שגם השגרה שלי.</p>
-
-      <h3 class="h3">ובלי ששמתי לב, האוכל הפך לנחמה</h3>
-      <p>הייתי פחות נוכחת.<br>
-      האכילה הרגשית הפכה ליומיומית.<br>
-      והמשקל שלי עלה. הרבה. באמת הרבה.</p>
-      <blockquote class="pull">"הרגשתי חסרת אנרגיה וממש לא תפקדתי, לא כאמא ולא כבן אדם. חיפשתי לברוח מהכל, והאוכל היה נחמה."</blockquote>
-
-      <h3 class="h3">עד שעשיתי את התהליך על עצמי</h3>
-      <p>לא למדתי את זה מספר.<br>
-      למדתי את זה על הגוף שלי, יום אחרי יום.</p>
-      <p class="lead">ירדתי 20 ק"ג. והכי חשוב: אני שומרת על המשקל החדש שלי כבר מעל 3 שנים.</p>
-
-      <figure class="about__ba media media--square">
-        <img src="images/irene-before-after.jpg" alt="אירן לפני ואחרי הירידה במשקל: 20 ק&quot;ג פחות" onerror="this.parentElement.classList.add('is-missing')">
-        <span class="media__ph" aria-hidden="true">תמונת לפני/אחרי של אירן<br><small>images/irene-before-after.jpg</small></span>
-      </figure>
-      <div class="ba-arrow ba-arrow--below" aria-hidden="true">
-        <span class="ba-arrow__label">20 ק"ג פחות</span>
-        <svg class="ba-arrow__line" viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M4 12h184M174 3l14 9-14 9"/></svg>
-      </div>
-      <p class="disclaimer disclaimer--official">כל ההפניות לבקרת משקל קשורות לתוכנית ניהול משקל של הרבלייף, הכוללת, בין היתר, תזונה מאוזנת, פעילות גופנית קבועה, שתיית נוזלים מספקת בכל יום, תוספי תזונה אם צריך ומנוחה נאותה. תוצאות אישיות עשויות להשתנות.</p>
-
-      <h3 class="h3">ומאז, זו העבודה שלי</h3>
-      <p>אני עצמאית כבר 10 שנים.<br>
-      ב-3 השנים האחרונות אני מלווה נשים,<br>
-      בדיוק באותה הדרך שעשיתי אני בעצמי.</p>
-    </div>
-    </div>
-
-    <ul class="traits">
-      <li><svg aria-hidden="true"><use href="#i-steps"/></svg>הייתי במקום שלך</li>
-      <li><svg aria-hidden="true"><use href="#i-heart"/></svg>אני מכירה אכילה רגשית מבפנים</li>
-      <li><svg aria-hidden="true"><use href="#i-clock"/></svg>אני אמא עסוקה, לא פחות ממך</li>
-    </ul>
-
-    <aside class="why-me">
-      <h3 class="h3">ולמה זה כל כך חשוב לי?</h3>
-      <p>בגלל הבן שלי.<br>
-      אני רוצה לתת לו חיים טובים ובטוחים.<br>
-      גם לך יש סיבה משלך, ובשבילה אנחנו כאן.</p>
-      <p class="why-me__close">הניסיון שלי בתהליך הוא הדרך שבה אני יודעת לעזור לך.</p>
-    </aside>
-  </div>
-</section>
-
-<!-- ============ חשיפת התוכנית ============ -->
-<section class="section section--rose" id="challenge" aria-labelledby="challenge-title">
-  <div class="wrap reveal">
-    <p class="reveal__pre">אז בניתי את מה שהיה חסר לי אז…</p>
-    <h2 class="reveal__title" id="challenge-title">תוכנית <span class="reveal__ten">8</span> שבועות</h2>
-
-    <div class="mock mock--hero" aria-hidden="true">
-      <img class="mock__kit" src="images/kit-8-weeks.jpg" alt="">
-      <div class="phone">
-        <div class="phone__screen">
-          <div class="phone__bar">
-            <span class="phone__avatar"><img src="images/irene-avatar.jpg" alt=""></span>
-            <span class="phone__who"><b>תוכנית 8 שבועות</b><small>עם אירן אלקבץ</small></span>
-          </div>
-          <div class="phone__body">
-            <div class="day-dots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <p class="day-dots__cap">שבוע 1 מתוך 8</p>
-            <ul class="mini-plan">
-              <li><svg><use href="#i-sun"/></svg>בוקר: תחליף ארוחה מאוזן</li>
-              <li><svg><use href="#i-apple"/></svg>ארוחת ביניים</li>
-              <li><svg><use href="#i-plate"/></svg>צהריים: אוכל רגיל</li>
-              <li><svg><use href="#i-cookie"/></svg>ארוחת ביניים</li>
-              <li><svg><use href="#i-shake"/></svg>ערב: תחליף ארוחה מאוזן</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="mock-note">להמחשה בלבד</p>
-
-    <p class="reveal__body">8 שבועות שבהם את לא צריכה לנחש מה אוכלים עכשיו.<br>
-    זה כבר כתוב לך, וזה מותאם ליום שלך.<br>
-    וכשקשה? יש לך למי לכתוב.</p>
-  </div>
-</section>
-
-<!-- ============ מה מקבלים ============ -->
-<section class="section" id="included" aria-labelledby="included-title">
-  <div class="wrap">
-    <h2 class="h2" id="included-title">מה את מקבלת בתוכנית</h2>
-
-    <div class="gets">
-
-      <!-- 1. סל מוצרים לחודש -->
-      <article class="get">
-        <h3 class="get__title">סל מוצרים מלא ל-8 שבועות</h3>
-        <figure class="get__mock mock">
-          <div class="mock-photo"><img src="images/kit-8-weeks.jpg" alt="ערכת המוצרים של תוכנית 8 השבועות על שולחן: תחליפי ארוחה מאוזנים, משקאות חלבון, תרכיזי אלוורה, תה צמחי, סיבים תזונתיים וערכת האפייה" loading="lazy"></div>
-          <figcaption class="mock-note">התמונה להמחשה בלבד</figcaption>
-        </figure>
-        <div class="get__text">
-          <ul class="checks">
-            <li>5 קופסאות של תחליף ארוחה מאוזן (פורמולה 1)</li>
-            <li>2 אבקות להכנת משקה על בסיס חלבון (PDM)</li>
-            <li>ערכת אפייה (פרומקס) להכנת קינוחים ומאפים עשירים בחלבון</li>
-            <li>2 תה צמחי לערנות ולתחושת אנרגיה</li>
-            <li>2 תרכיזי אלוורה, שמעודדים שתייה</li>
-            <li>סיבים תזונתיים</li>
-          </ul>
-          <p class="small-note">המוצרים מגיעים אלייך במשלוח עד הבית.</p>
-          <p><strong>ומה יש בתחליף הארוחה המאוזן?</strong><br>
-          הוא משלים לך ויטמינים, מינרלים וחלבון.<br>
-          מיליוני אנשים בעולם משתמשים בו.</p>
-          <div class="objection">
-            <p class="bubble bubble--in">"אני לא מתחברת לאבקות"</p>
-            <p class="objection__answer">שומעת את זה הרבה, ומבינה.<br>
-            לכן את הטעם את בוחרת בעצמך.<br>
-            ותחליף הארוחה המאוזן הוא רק חלק מהיום: יש גם אוכל רגיל.</p>
-          </div>
-        </div>
-      </article>
-
-      <!-- 2. הליווי -->
-      <article class="get">
-        <h3 class="get__title">והליווי, שהוא הלב של התוכנית</h3>
-        <figure class="get__mock mock" aria-hidden="true">
-          <div class="phone">
-            <div class="phone__screen">
-              <div class="phone__bar">
-                <span class="phone__avatar"><img src="images/irene-avatar.jpg" alt="" loading="lazy"></span>
-                <span class="phone__who"><b>אירן אלקבץ</b><small>ליווי אישי</small></span>
-              </div>
-              <div class="phone__body">
-                <p class="pm pm--her">משמח!! הייתי ממש מדוכדכת אתמול מזה</p>
-                <p class="pm pm--me">אני יודעת ☺️</p>
-                <p class="pm pm--me">ואת זוכרת מה אמרתי לך. אם היית לבד מה היה קורה?</p>
-                <p class="pm pm--her">אמת לאמיתה</p>
-                <p class="pm pm--me">אלופה! גאה בך שלא ויתרת ❤️</p>
-              </div>
-            </div>
-          </div>
-        </figure>
-        <p class="mock-note">מתוך שיחה אמיתית, להמחשה</p>
-        <div class="get__text">
-          <p>ליווי אישי וצמוד ממני בוואטסאפ, לאורך כל 8 השבועות.<br>
-          וכשקשה? יש לך למי לכתוב.</p>
-        </div>
-      </article>
-
-      <!-- 3. סדר יום ותפריט -->
-      <article class="get">
-        <h3 class="get__title">המלצה לסדר יום ותפריט</h3>
-        <figure class="get__mock mock" aria-hidden="true">
-          <div class="phone">
-            <div class="phone__screen">
-              <div class="phone__bar">
-                <span class="phone__avatar"><img src="images/irene-avatar.jpg" alt="" loading="lazy"></span>
-                <span class="phone__who"><b>סדר היום שלך</b><small>מותאם אישית</small></span>
-              </div>
-              <div class="phone__body">
-                <ul class="mini-plan mini-plan--card">
-                  <li><svg><use href="#i-sun"/></svg><span><b>בוקר</b>תחליף ארוחה מאוזן, 2 דקות הכנה</span></li>
-                  <li><svg><use href="#i-apple"/></svg><span><b>ארוחת ביניים</b>משהו קטן, מתוכנן מראש</span></li>
-                  <li><svg><use href="#i-plate"/></svg><span><b>צהריים</b>ארוחה עיקרית של אוכל רגיל</span></li>
-                  <li><svg><use href="#i-cookie"/></svg><span><b>ארוחת ביניים</b>בדיוק כשמגיע החשק למתוק</span></li>
-                  <li><svg><use href="#i-shake"/></svg><span><b>ערב</b>תחליף ארוחה מאוזן</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </figure>
-        <p class="mock-note">להמחשה בלבד</p>
-        <div class="get__text">
-          <p>אחרי שיחת ההתאמה, אני מתאימה את התפריט לסדר היום שלך.<br>
-          ואז את מקבלת סדר יום מוכן, לכל הדרך.</p>
-        </div>
-      </article>
-
-      <!-- 4. קבוצה סגורה -->
-      <article class="get">
-        <h3 class="get__title">קבוצת תמיכה סגורה בוואטסאפ</h3>
-        <figure class="get__mock mock" aria-hidden="true">
-          <div class="phone">
-            <div class="phone__screen">
-              <div class="phone__bar">
-                <span class="phone__avatar phone__avatar--group"><svg><use href="#i-heart"/></svg></span>
-                <span class="phone__who"><b>קבוצת התמיכה</b><small>עם אירן</small></span>
-              </div>
-              <div class="phone__body">
-                <p class="pm-sys">אירן הוסיפה אותך לקבוצה</p>
-                <p class="pm pm--me"><span class="pm__name">אירן</span>בוקר טוב בנות ☀️ ממשיכות יחד!</p>
-                <p class="pm pm--me"><span class="pm__name">אירן</span>המשימה של היום: לשתות מים לאורך כל היום 💧</p>
-                <p class="pm pm--me"><span class="pm__name">אירן</span>אני פה לכל שאלה</p>
-              </div>
-            </div>
-          </div>
-        </figure>
-        <p class="mock-note">להמחשה בלבד</p>
-        <div class="get__text">
-          <p>קבוצה סגורה של נשים שעוברות את התהליך יחד איתך.<br>
-          עוברות את 8 השבועות יחד, ולא לבד.</p>
-        </div>
-      </article>
-
-      <!-- 5. מעקב משקל -->
-      <article class="get">
-        <h3 class="get__title">מעקב משקל</h3>
-        <figure class="get__mock mock" aria-hidden="true">
-          <div class="phone">
-            <div class="phone__screen">
-              <div class="phone__bar">
-                <span class="phone__avatar phone__avatar--group"><svg><use href="#i-steps"/></svg></span>
-                <span class="phone__who"><b>מעקב משקל</b><small>8 שבועות</small></span>
-              </div>
-              <div class="phone__body">
-                <div class="track">
-                  <svg class="track__chart" viewBox="0 0 220 110">
-                    <path class="track__grid" d="M0 27h220M0 55h220M0 83h220"/>
-                    <path class="track__line" d="M10 22 L52 34 L94 40 L136 58 L178 66 L210 80"/>
-                    <g class="track__dots"><circle cx="10" cy="22" r="4"/><circle cx="52" cy="34" r="4"/><circle cx="94" cy="40" r="4"/><circle cx="136" cy="58" r="4"/><circle cx="178" cy="66" r="4"/><circle cx="210" cy="80" r="4"/></g>
-                  </svg>
-                  <p class="track__cap">ההתקדמות שלך</p>
-                </div>
-                <p class="pm pm--me">ראיתי את העדכון שלך. ממשיכות! 💪</p>
-              </div>
-            </div>
-          </div>
-        </figure>
-        <p class="mock-note">להמחשה בלבד</p>
-        <div class="get__text">
-          <p>אנחנו עוקבות יחד אחרי המשקל לאורך כל 8 השבועות,<br>
-          כדי שתראי את ההתקדמות שלך.</p>
-        </div>
-      </article>
-
-      <!-- 6. הדרכות ומתכונים -->
-      <article class="get">
-        <h3 class="get__title">הדרכות, מתכונים ואתר מתכונים במתנה</h3>
-        <figure class="get__mock mock" aria-hidden="true">
-          <div class="phone">
-            <div class="phone__screen">
-              <div class="phone__bar">
-                <span class="phone__avatar"><img src="images/irene-avatar.jpg" alt="" loading="lazy"></span>
-                <span class="phone__who"><b>הדרכות</b><small>לבנות התוכנית</small></span>
-              </div>
-              <div class="phone__body">
-                <div class="lesson"><span class="lesson__play"></span><span><b>איך מתמודדים עם חשקים</b>הדרכה</span></div>
-                <div class="lesson"><span class="lesson__play"></span><span><b>ארוחות בחוץ, חגים ושבתות</b>הדרכה</span></div>
-                <div class="lesson"><span class="lesson__play"></span><span><b>קינוחים עשירים בחלבון</b>מתכונים</span></div>
-              </div>
-            </div>
-          </div>
-        </figure>
-        <p class="mock-note">להמחשה בלבד</p>
-        <div class="get__text">
-          <p>הדרכות שנותנות לך כלים פרקטיים ומנטליים:<br>
-          שתייה, התמודדות עם חשקים, ארוחות בחוץ, חגים ושבתות.<br>
-          וגם מתכונים, כולל קינוחים עשירים בחלבון, מהמטבח שלי.</p>
-          <p><strong>ובמתנה:</strong> גישה לאתר המתכונים שלי "טעים לחיות בריא", עם מעל 50 מתכונים טעימים ומגוונים שיעזרו לך לשלב את התוכנית בשגרה שלך.</p>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="most-important">
-      <p class="most-important__lead">והכי חשוב לי שתדעי:</p>
-      <p>המטרה היא לא רק לרדת במשקל.<br>
-      המטרה היא ללמוד לשמור על התוצאות גם אחר כך&nbsp;<span aria-hidden="true">❤️</span></p>
-    </div>
-
-    <div class="cta-block cta-block--center">
-      <a class="btn" href="#form">אני רוצה לבדוק אם זה מתאים לי</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ יום בתוכנית ============ -->
-<section class="section section--paper" id="day" aria-labelledby="day-title">
-  <div class="wrap day">
-    <div class="day__head">
-      <h2 class="h2" id="day-title">איך נראה יום אחד בתוכנית?</h2>
-      <p class="lead">5 ארוחות ביום: תחליפי ארוחה מאוזנים, וגם אוכל רגיל</p>
-    </div>
-
-    <figure class="day__photo media">
-      <img src="images/day.jpg" alt="יום אחד בתוכנית: תחליף ארוחה מאוזן, טורטייה עם ירקות, עוף עם אורז וסלט, תחליף ארוחה מאוזן בשייקר, וקרקרים עם גבינה ומלפפון" loading="lazy" onerror="this.parentElement.classList.add('is-missing')">
-      <span class="media__ph" aria-hidden="true">יום בתוכנית<br><small>images/day.jpg</small></span>
+    <!-- תמונת הפתיחה: אירן ושליו עם הדונאטס (IMG_7282). הקובץ: images/hero/hero.jpg
+         מוצגת בשלמותה, בלי חיתוך. עד שהקובץ מגיע מוצגת התמונה הקודמת -->
+    <figure class="r-hero__media">
+      <img src="images/hero/hero.jpg" width="1152" height="1536" alt="אירן אלקבץ והבן שלה שליו במטבח, עם צלחת דונאטס" fetchpriority="high" decoding="async"
+           onerror="this.onerror=null;this.removeAttribute('width');this.removeAttribute('height');this.src='images/irene-hero.jpg';this.alt='אירן אלקבץ'">
     </figure>
 
-    <ol class="timeline">
-      <li class="timeline__item">
-        <span class="timeline__icon"><svg aria-hidden="true"><use href="#i-sun"/></svg></span>
-        <p><strong>בוקר:</strong> מכינה תחליף ארוחה מאוזן ב-2 דק׳ בלבד, גם בבוקר הכי לחוץ</p>
-      </li>
-      <li class="timeline__item">
-        <span class="timeline__icon"><svg aria-hidden="true"><use href="#i-apple"/></svg></span>
-        <p><strong>ארוחת ביניים:</strong> משהו קטן, שתכננו מראש</p>
-      </li>
-      <li class="timeline__item">
-        <span class="timeline__icon"><svg aria-hidden="true"><use href="#i-plate"/></svg></span>
-        <p><strong>צהריים:</strong> ארוחה עיקרית של אוכל רגיל (לפי התפריט שלך)</p>
-      </li>
-      <li class="timeline__item">
-        <span class="timeline__icon"><svg aria-hidden="true"><use href="#i-cookie"/></svg></span>
-        <p><strong>ארוחת ביניים:</strong> בדיוק כשמגיע החשק למתוק</p>
-      </li>
-      <li class="timeline__item">
-        <span class="timeline__icon"><svg aria-hidden="true"><use href="#i-shake"/></svg></span>
-        <p><strong>ערב:</strong> תחליף ארוחה מאוזן, במקום הסיבוב מול הארון</p>
-      </li>
-    </ol>
-
-    <div class="objection day__objection">
-      <p class="bubble bubble--in">"אבל אין לי זמן לזה"</p>
-      <p class="objection__answer">בדיוק בגלל זה את לא צריכה לתכנן כלום.<br>
-      את לא צריכה לעמוד שעות במטבח.<br>
-      את רק פותחת את סדר היום, והוא כבר כתוב.</p>
+    <div class="r-hero__text">
+      <p class="r-hero__sub">8 שבועות של תזונה מאוזנת, אוכל אמיתי, קינוחים טעימים וליווי אישי שלי.</p>
+      <p class="r-hero__body">בתור אמא וקונדיטורית לשעבר, היה לי ברור שאני רוצה למצוא דרך לרדת במשקל בלי לוותר על הדברים שאני אוהבת.<br>
+      <strong>בדיוק בגלל זה בניתי את התוכנית שלי אחרת.</strong></p>
+      <div class="r-cta">
+        <a class="btn" href="#form">גם אני רוצה להתחיל</a>
+        <p class="cta-note">שאלון התאמה קצר, בערך דקה. בלי תשלום באתר</p>
+      </div>
     </div>
+  </div>
+  <div class="wrap">
+    <p class="disclaimer disclaimer--official">כל ההפניות לבקרת משקל קשורות לתוכנית ניהול משקל של הרבלייף, הכוללת, בין היתר, תזונה מאוזנת, פעילות גופנית קבועה, שתיית נוזלים מספקת בכל יום, תוספי תזונה אם צריך ומנוחה נאותה. תוצאות אישיות עשויות להשתנות.</p>
   </div>
 </section>
 
-<!-- ============ למי זה מתאים ============ -->
-<section class="section section--sage" id="fit" aria-labelledby="fit-title">
-  <div class="wrap fit">
-    <div class="fit__list">
-      <h2 class="h2" id="fit-title">התוכנית הזו בשבילך, אם...</h2>
-      <ul class="checks checks--large">
-        <li>ניסית כבר דיאטות, והמשקל חזר</li>
-        <li>את אמא לילדים קטנים, בלי שגרה קבועה</li>
-        <li>אין לך זמן לבשל ולתכנן ארוחות</li>
-        <li>הערב והמתוק הם הנקודה החלשה שלך</li>
-        <li>קשה לך לבד, ואת צריכה מישהי לידך</li>
-        <li>את מוכנה לתת לעצמך 8 שבועות, ולא עוד ניסיון קצר</li>
+<!-- ============ 2. אוכל אמיתי ============ -->
+<section class="r-sec r-sec--white" id="food" aria-labelledby="food-title">
+  <div class="wrap">
+    <header class="r-head">
+      <p class="r-kicker">אוכל אמיתי</p>
+      <h2 class="r-h2" id="food-title">כן, זה באמת מה שאנחנו אוכלות בתהליך!</h2>
+      <p class="r-lead">אוכל ביתי, ארוחות טעימות ומגוונות, פחמימות, חלבונים וירקות.<br>
+      בלי להכין אוכל נפרד לכל המשפחה ובלי לוותר על כל מה שאת אוהבת.</p>
+    </header>
+    <!-- הגלריה נבנית מהרשימה בקובץ galleries.js. התמונות בתיקייה images/food/ -->
+    <div class="mag js-gallery" data-gallery="food" data-label="ארוחה מתוך קבוצת הליווי"></div>
+  </div>
+</section>
+
+<!-- ============ 3. המתוקים ============ -->
+<section class="r-sec r-sweet" id="sweets" aria-labelledby="sweets-title">
+  <div class="wrap">
+    <div class="r-sweet__intro">
+      <header class="r-head r-head--start">
+        <p class="r-kicker">המתוקים</p>
+        <h2 class="r-h2" id="sweets-title">ולחלק שאני הכי אוהבת… המתוקים!</h2>
+      </header>
+      <div class="r-sweet__text">
+        <p>מי שמכירה אותי יודעת שאני יכולה לפתוח את הבוקר במתוק ולסיים את היום במתוק.</p>
+        <p>בתור קונדיטורית לשעבר, היה לי ברור שאני לא מוכנה לוותר על האהבה שלי לאפייה ולקינוחים רק כי אני רוצה לרדת במשקל.</p>
+        <p>אז לקחתי את הדברים שאני אוהבת ולמדתי להכין להם גרסאות עשירות בחלבון שמשתלבות בתהליך שלי.<br>
+        <strong>עוגות, עוגיות, דונאטס, קינוחי שוקולד ואפילו סופגניות.</strong></p>
+        <p class="r-sweet__punch">כי המטרה היא לא לחיות בדיאטה, אלא ללמוד לאכול בצורה שתוכלי להתמיד בה לאורך זמן.</p>
+      </div>
+    </div>
+    <!-- הגלריה נבנית מהרשימה בקובץ galleries.js. התמונות בתיקייה images/desserts/ -->
+    <div class="mag mag--sweet js-gallery" data-gallery="desserts" data-label="קינוח עשיר בחלבון שאירן הכינה"></div>
+    <p class="r-photo-note">קינוחים ומאפים שאני מכינה בעצמי</p>
+  </div>
+</section>
+
+<!-- ============ 4. מהמטבח שלי למטבח שלך ============ -->
+<section class="r-sec r-sec--white" id="kitchen" aria-labelledby="kitchen-title">
+  <div class="wrap r-kitchen">
+    <figure class="r-kitchen__photo">
+      <!-- הקולאז' מהדרכת הסופגניות בזום. הקובץ: images/kitchen/zoom-collage.jpg -->
+      <button type="button" class="zoom" data-group="kitchen" aria-label="הגדלת התמונה">
+        <img src="images/kitchen/zoom-collage.jpg" alt="קולאז' מתוך הדרכת הכנת סופגניות עשירות בחלבון בזום" loading="lazy" decoding="async"
+             onerror="this.closest('figure').classList.add('is-empty');this.remove()">
+        <span class="r-slot" aria-hidden="true"><b>הקולאז' מהדרכת הסופגניות בזום</b><small>images/kitchen/zoom-collage.jpg</small></span>
+      </button>
+    </figure>
+    <div class="r-kitchen__text">
+      <p class="r-kicker">הדרכות ומתכונים</p>
+      <h2 class="r-h2" id="kitchen-title">מהמטבח שלי למטבח שלך</h2>
+      <p>אני מביאה איתי את הידע והניסיון שלי מעולם הקונדיטוריה, ומלמדת אותך איך לשלב את האהבה לאפייה ולמתוקים גם בתהליך הירידה במשקל.</p>
+      <ul class="r-ticks">
+        <li><b>ערכת אפייה</b>חלק מסל המוצרים של התוכנית</li>
+        <li><b>אתר המתכונים שלי</b>עם מעל 50 מתכונים טעימים ומגוונים</li>
       </ul>
     </div>
+  </div>
+</section>
 
-    <div class="fit__care">
-      <h3 class="h3">ולפני שמתחילות, אני בודקת איתך דבר אחד</h3>
-      <p>אני שואלת כל משתתפת מראש, כבר בשאלון ההתאמה,<br>
-      אם יש לה מגבלה רפואית על מאכלים מסוימים.<br>
-      ככה אנחנו מתחילות רק כשזה באמת מתאים לך.</p>
+<!-- ============ 5. הסיפור שלי ============ -->
+<section class="r-sec r-sec--cream" id="about" aria-labelledby="about-title">
+  <div class="wrap r-about">
+    <div class="r-about__side">
+      <h2 class="r-about__title" id="about-title">
+        <span class="r-kicker">נעים להכיר</span>
+        <span class="r-about__name">אירן אלקבץ</span>
+      </h2>
+      <figure class="r-about__photo">
+        <img src="images/irene-about.jpg" width="900" height="1600" alt="אירן אלקבץ" loading="lazy" decoding="async">
+      </figure>
+    </div>
 
-      <div class="objection">
-        <p class="bubble bubble--in">"שמעתי שזה פוגע בכבד"</p>
-        <p class="objection__answer">זו שאלה חשובה, ואני לא רופאה.<br>
-        לכן אני לא אענה עליה במקום רופא.</p>
+    <div class="r-about__story">
+      <div class="r-chapter">
+        <p class="r-chapter__tag">אמא</p>
+        <h3 class="r-h3">אני יודעת איך זה מרגיש, כי הייתי בדיוק שם</h3>
+        <p>אני אמא.<br>
+        הבן הקטן שלי הוא ילד עם צרכים מיוחדים.<br>
+        שנה וחצי אחרי שהוא נולד, כשקיבלנו את האבחון על המצב שלו, כל החיים שלי השתנו, וכמובן שגם השגרה שלי.</p>
       </div>
 
-      <p class="medical"><strong>יש לך מצב רפואי?</strong> תתייעצי עם הרופא שלך לפני שמצטרפים.</p>
+      <div class="r-chapter">
+        <p class="r-chapter__tag">האוכל כנחמה</p>
+        <h3 class="r-h3">ובלי ששמתי לב, האוכל הפך לנחמה</h3>
+        <p>הייתי פחות נוכחת.<br>
+        האכילה הרגשית הפכה ליומיומית.<br>
+        והמשקל שלי עלה. הרבה. באמת הרבה.</p>
+        <blockquote class="r-quote">"הרגשתי חסרת אנרגיה וממש לא תפקדתי, לא כאמא ולא כבן אדם. חיפשתי לברוח מהכל, והאוכל היה נחמה."</blockquote>
+      </div>
+
+      <div class="r-chapter">
+        <p class="r-chapter__tag">התהליך שלי</p>
+        <h3 class="r-h3">עד שעשיתי את התהליך על עצמי</h3>
+        <p>לא למדתי את זה מספר.<br>
+        למדתי את זה על הגוף שלי, יום אחרי יום.<br>
+        <strong>ובתור קונדיטורית, עשיתי את זה בלי לוותר על המתוקים.</strong></p>
+        <p class="r-strong">ירדתי 20 ק"ג. והכי חשוב: אני שומרת על המשקל החדש שלי כבר מעל 3 שנים.</p>
+      </div>
+
+      <div class="r-chapter">
+        <p class="r-chapter__tag">הבחירה שלי</p>
+        <h3 class="r-h3">ומאז, זו העבודה שלי</h3>
+        <p>אני עצמאית כבר 10 שנים.<br>
+        ב-3 השנים האחרונות אני מלווה נשים,<br>
+        בדיוק באותה הדרך שעשיתי אני בעצמי.</p>
+      </div>
+
+      <aside class="r-why">
+        <h3 class="r-h3">ולמה זה כל כך חשוב לי?</h3>
+        <p>בגלל הבן שלי.<br>
+        אני רוצה לתת לו חיים טובים ובטוחים.<br>
+        גם לך יש סיבה משלך, ובשבילה אנחנו כאן.</p>
+      </aside>
     </div>
   </div>
 </section>
 
-<!-- ============ איך מצטרפים (במקום המחיר) ============ -->
-<section class="section" id="price" aria-labelledby="price-title">
-  <div class="wrap price">
-    <div class="price__card">
-      <h2 class="h2" id="price-title">איך מצטרפים?</h2>
-      <p class="price__sub">ארבעה צעדים פשוטים, ובלי שום התחייבות</p>
-      <ol class="join-steps">
-        <li><b>ממלאת שאלון התאמה קצר</b>בערך דקה, ישר כאן בדף</li>
-        <li><b>שולחת לי את התשובות בוואטסאפ</b>בלחיצה אחת, ההודעה כבר מוכנה</li>
-        <li><b>אני חוזרת אלייך לשיחת התאמה</b>מכירה אותך, עונה על כל שאלה, ונותנת לך את כל הפרטים</li>
-        <li><b>אם זה מתאים, מתחילות</b>המוצרים מגיעים אלייך, ואני בונה איתך את התפריט</li>
-      </ol>
+<!-- ============ 6. לפני ואחרי ============ -->
+<section class="r-sec r-sec--white" id="results" aria-labelledby="results-title">
+  <div class="wrap">
+    <header class="r-head">
+      <p class="r-kicker">לפני ואחרי</p>
+      <h2 class="r-h2" id="results-title">נשים אמיתיות. תוצאות אמיתיות.</h2>
+    </header>
+    <div class="r-ba">
+      <figure class="r-ba__item r-ba__item--irene">
+        <button type="button" class="zoom" data-group="results" aria-label="הגדלת התמונה">
+          <span class="r-ba__frame"><img src="images/irene-before-after.jpg" width="1600" height="1600" alt="אירן לפני ואחרי הירידה במשקל: 20 ק&quot;ג פחות" loading="lazy" decoding="async"></span>
+        </button>
+        <figcaption><b>אירן</b>20 ק"ג פחות</figcaption>
+      </figure>
+      <figure class="r-ba__item">
+        <button type="button" class="zoom" data-group="results" aria-label="הגדלת התמונה">
+          <span class="r-ba__frame"><img src="images/participant-before-after-1.jpg" width="900" height="1600" alt="משתתפת לפני ואחרי: 5 ק&quot;ג בחודש וחצי" loading="lazy" decoding="async"></span>
+        </button>
+        <figcaption>5 ק"ג בחודש וחצי</figcaption>
+      </figure>
+      <figure class="r-ba__item">
+        <button type="button" class="zoom" data-group="results" aria-label="הגדלת התמונה">
+          <span class="r-ba__frame"><img src="images/participant-reut.jpg" width="1290" height="1290" alt="רעות לפני ואחרי: 3.5 ק&quot;ג בחודש וחצי, חזרה למשקל של לפני הלידה" loading="lazy" decoding="async"></span>
+        </button>
+        <figcaption>3.5 ק"ג בחודש וחצי. חזרה למשקל של לפני הלידה</figcaption>
+      </figure>
+      <figure class="r-ba__item">
+        <button type="button" class="zoom" data-group="results" aria-label="הגדלת התמונה">
+          <span class="r-ba__frame"><img src="images/participant-before-after-3.jpg" width="1600" height="1508" alt="משתתפת לפני ואחרי: 28 ק&quot;ג בשנה" loading="lazy" decoding="async"></span>
+        </button>
+        <figcaption>28 ק"ג בשנה</figcaption>
+      </figure>
     </div>
+    <p class="disclaimer disclaimer--official">כל ההפניות לבקרת משקל קשורות לתוכנית ניהול משקל של הרבלייף, הכוללת, בין היתר, תזונה מאוזנת, פעילות גופנית קבועה, שתיית נוזלים מספקת בכל יום, תוספי תזונה אם צריך ומנוחה נאותה. תוצאות אישיות עשויות להשתנות.</p>
+    <p class="disclaimer">התוצאות הן של משתתפות שליוויתי, באתגר הקצר ובתהליכים ארוכים יותר</p>
+  </div>
+</section>
 
-    <div class="price__side">
-      <div class="objection">
-        <p class="bubble bubble--in">"למה שאלון? אני רוצה כבר להתחיל"</p>
-        <div class="objection__answer">
-          <p>אני אוהבת את זה. באמת.<br>
-          אבל 8 שבועות זה תהליך אמיתי, לא עוד ניסיון קצר.</p>
-          <p>לכן חשוב לי להכיר אותך קצת לפני,<br>
-          <strong>ולוודא שאני באמת יכולה לעזור לך.</strong><br>
-          ואם זה לא המקום הנכון בשבילך, אגיד לך את זה בכנות.</p>
+<!-- ============ 7. מה הנשים מספרות ============ -->
+<section class="r-sec r-sec--blush" id="stories" aria-labelledby="stories-title">
+  <div class="wrap">
+    <header class="r-head">
+      <p class="r-kicker">מהקבוצה ומהוואטסאפ</p>
+      <h2 class="r-h2" id="stories-title">ומה הנשים שלי מספרות?</h2>
+      <p class="r-lead r-lead--small">לחיצה על הודעה מגדילה אותה</p>
+    </header>
+    <div class="r-shots">
+      <figure class="r-shot">
+        <button type="button" class="zoom" data-group="shots" aria-label="הגדלת ההודעה">
+          <img src="images/testimonial-2-top.jpg" width="900" height="670" alt="צילום מסך משיחה עם משתתפת: בוקר!! פחות חצי ק&quot;ג. איזה כיף. ואירן עונה: הופההה!!! אמרתי לך, זה קורה, צריך פשוט סבלנות. אלופה" loading="lazy" decoding="async">
+        </button>
+      </figure>
+      <figure class="r-shot">
+        <button type="button" class="zoom" data-group="shots" aria-label="הגדלת ההודעה">
+          <img src="images/result-group.jpg" width="984" height="421" alt="צילום מסך מהקבוצה: פעם ראשונה שלי גם במרתון וגם בתוכנית בכלל, ירדתי ב-10 ימים 2.5 ק&quot;ג" loading="lazy" decoding="async">
+        </button>
+      </figure>
+      <figure class="r-shot">
+        <button type="button" class="zoom" data-group="shots" aria-label="הגדלת ההודעה">
+          <img src="images/testimonial-1.jpg" width="947" height="427" alt="צילום מסך מהקבוצה: היי, ירדתי בעשרה ימים 2.1 ק&quot;ג, ו-6 ק&quot;ג בחודש וחצי מאז שהצטרפתי להרבלייף. המרתון פיקס אותי, התחרות מדרבנת. תודה לאירן המדהימה" loading="lazy" decoding="async">
+        </button>
+      </figure>
+      <figure class="r-shot r-shot--beyond">
+        <figcaption>ויש תוצאות שלא רואים על המשקל:</figcaption>
+        <button type="button" class="zoom" data-group="shots" aria-label="הגדלת ההודעה">
+          <img src="images/testimonial-3.jpg" width="697" height="1148" alt="צילום מסך מהקבוצה: הבן שלי אמר שהתחלתי להתלבש יפה" loading="lazy" decoding="async">
+        </button>
+      </figure>
+    </div>
+    <p class="disclaimer disclaimer--official">כל ההפניות לבקרת משקל קשורות לתוכנית ניהול משקל של הרבלייף, הכוללת, בין היתר, תזונה מאוזנת, פעילות גופנית קבועה, שתיית נוזלים מספקת בכל יום, תוספי תזונה אם צריך ומנוחה נאותה. תוצאות אישיות עשויות להשתנות.</p>
+
+    <div class="r-cta r-cta--center">
+      <a class="btn" href="#form">גם אני רוצה להתחיל</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. יום בתוכנית ============ -->
+<section class="r-sec r-sec--cream" id="day" aria-labelledby="day-title">
+  <div class="wrap">
+    <header class="r-head">
+      <p class="r-kicker">יום לדוגמה</p>
+      <h2 class="r-h2" id="day-title">איך נראה יום בתוכנית?</h2>
+      <p class="r-lead">5 ארוחות ביום. זו דוגמה לסדר יום, ובמסגרת הליווי אני מתאימה אותו אישית אלייך.</p>
+    </header>
+    <!-- התמונות נבנות מהרשימה בקובץ galleries.js (day). התמונות בתיקייה images/day/ -->
+    <ol class="r-dayline js-day"></ol>
+  </div>
+</section>
+
+<!-- ============ 9. מה כלול ============ -->
+<section class="r-sec r-sec--white" id="included" aria-labelledby="included-title">
+  <div class="wrap">
+    <header class="r-head">
+      <p class="r-kicker">תוכנית 8 שבועות</p>
+      <h2 class="r-h2" id="included-title">מה מקבלים בתוכנית 8 השבועות?</h2>
+    </header>
+
+    <div class="r-incl">
+      <figure class="r-incl__photo">
+        <button type="button" class="zoom" data-group="kit" aria-label="הגדלת התמונה">
+          <img src="images/kit-8-weeks.jpg" width="960" height="1280" alt="סל המוצרים של תוכנית 8 השבועות על שולחן, כולל ערכת האפייה" loading="lazy" decoding="async">
+        </button>
+        <figcaption>התמונה להמחשה בלבד</figcaption>
+      </figure>
+
+      <div class="r-incl__list">
+        <ol class="r-list">
+          <li><b>סל המוצרים לתוכנית</b>5 קופסאות של תחליף ארוחה מאוזן (פורמולה 1), 2 אבקות להכנת משקה על בסיס חלבון (PDM), 2 תה צמחי, 2 תרכיזי אלוורה וסיבים תזונתיים. במשלוח עד הבית.</li>
+          <li><b>ערכת אפייה</b>פרומקס, להכנת קינוחים ומאפים עשירים בחלבון</li>
+          <li><b>גישה לאתר המתכונים שלי</b>"טעים לחיות בריא", עם מעל 50 מתכונים</li>
+          <li><b>ליווי אישי שלי</b>בוואטסאפ, לאורך כל 8 השבועות. וכשקשה? יש לך למי לכתוב.</li>
+          <li><b>סדר יום מותאם</b>אחרי שיחת ההתאמה, תפריט שבנוי סביב היום שלך</li>
+          <li><b>קבוצת ליווי ותמיכה</b>נשים שעוברות את 8 השבועות יחד איתך, ולא לבד</li>
+          <li><b>מעקבים לאורך התהליך</b>עוקבות יחד אחרי המשקל, כדי שתראי את ההתקדמות שלך</li>
+          <li><b>הדרכות שבועיות</b>כלים פרקטיים ומנטליים: שתייה, התמודדות עם חשקים, ארוחות בחוץ, חגים ושבתות</li>
+        </ol>
+        <p class="r-incl__note">המטרה היא לא רק לרדת במשקל.<br>המטרה היא ללמוד לשמור על התוצאות גם אחר כך.</p>
+        <div class="r-cta">
+          <a class="btn" href="#form">אני רוצה לבדוק אם התוכנית מתאימה לי</a>
+          <p class="cta-note">מילוי השאלון לא מחייב אותך בכלום. בלי תשלום באתר</p>
         </div>
       </div>
-
-      <p class="cycle">
-        <svg aria-hidden="true"><use href="#i-calendar"/></svg>
-        <span>לא צריך לחכות למחזור.<br>
-        מתחילות אחרי שיחת ההתאמה,<br>
-        ברגע שהמוצרים מגיעים אלייך הביתה.</span>
-      </p>
-
-      <div class="cta-block">
-        <a class="btn" href="#form">אני רוצה לבדוק אם זה מתאים לי</a>
-        <p class="cta-note">מילוי השאלון לא מחייב אותך בכלום. בלי תשלום באתר</p>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ שאלות ותשובות ============ -->
-<section class="section section--paper" id="faq" aria-labelledby="faq-title">
+<!-- ============ 10. שאלות ותשובות ============ -->
+<section class="r-sec r-sec--cream" id="faq" aria-labelledby="faq-title">
   <div class="wrap wrap--narrow">
-    <h2 class="h2" id="faq-title">שאלות ותשובות</h2>
-    <div class="faq">
-      <details open>
+    <header class="r-head">
+      <p class="r-kicker">שאלות ותשובות</p>
+      <h2 class="r-h2" id="faq-title">כל מה שרצית לשאול</h2>
+    </header>
+    <div class="faq r-faq">
+      <details>
         <summary><span>מה בדיוק כלול בתוכנית 8 שבועות?</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
         <p>סל מוצרים ל-8 שבועות: 5 קופסאות של תחליף ארוחה מאוזן (פורמולה 1), 2 משקאות חלבון (PDM), ערכת אפייה (פרומקס), 2 תה צמחי, 2 תרכיזי אלוורה וסיבים תזונתיים.<br>
         וגם כל הליווי האישי שלי לאורך 8 השבועות: תפריט מותאם, מעקב משקל, קבוצת תמיכה, הדרכות ומתכונים.<br>
@@ -701,6 +386,23 @@
         מתחילות אחרי שיחת ההתאמה, ברגע שהמוצרים מגיעים אלייך הביתה.</p>
       </details>
       <details>
+        <summary><span>אבל אין לי זמן לזה</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <p>בדיוק בגלל זה את לא צריכה לתכנן כלום.<br>
+        את לא צריכה לעמוד שעות במטבח.<br>
+        את רק פותחת את סדר היום, והוא כבר כתוב.</p>
+      </details>
+      <details>
+        <summary><span>אני לא מתחברת לאבקות</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <p>שומעת את זה הרבה, ומבינה.<br>
+        לכן את הטעם את בוחרת בעצמך.<br>
+        ותחליף הארוחה המאוזן הוא רק חלק מהיום: יש גם אוכל רגיל.</p>
+      </details>
+      <details>
+        <summary><span>מה יש בתחליף הארוחה המאוזן?</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <p>הוא משלים לך ויטמינים, מינרלים וחלבון.<br>
+        מיליוני אנשים בעולם משתמשים בו.</p>
+      </details>
+      <details>
         <summary><span>מה ההבדל בין זה לאתגר 10 ימים?</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
         <p>אתגר 10 ימים הוא התנסות קצרה, כדי להכיר.<br>
         8 שבועות זה כבר תהליך: סל מוצרים מלא, ערכת אפייה ואתר מתכונים,<br>
@@ -718,9 +420,22 @@
         יש תפריט שמותאם לך ומישהי שמלווה אותך צמוד, 8 שבועות.</p>
       </details>
       <details>
+        <summary><span>למה שאלון? אני רוצה כבר להתחיל</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <p>אני אוהבת את זה. באמת.<br>
+        אבל 8 שבועות זה תהליך אמיתי, לא עוד ניסיון קצר.<br>
+        לכן חשוב לי להכיר אותך קצת לפני, ולוודא שאני באמת יכולה לעזור לך.<br>
+        ואם זה לא המקום הנכון בשבילך, אגיד לך את זה בכנות.</p>
+      </details>
+      <details>
         <summary><span>יש לי מצב רפואי. זה מתאים לי?</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
         <p>בשאלון ההתאמה אני שואלת על זה, ובשיחה אנחנו בודקות את זה יחד.<br>
         ובכל מצב רפואי, תתייעצי קודם עם הרופא שלך.</p>
+      </details>
+      <details>
+        <summary><span>שמעתי שזה פוגע בכבד</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <p>זו שאלה חשובה, ואני לא רופאה.<br>
+        לכן אני לא אענה עליה במקום רופא.<br>
+        יש לך מצב רפואי? תתייעצי עם הרופא שלך לפני שמצטרפים.</p>
       </details>
       <details>
         <summary><span>מה קורה אחרי 8 השבועות?</span><svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
@@ -737,15 +452,20 @@
   </div>
 </section>
 
-<!-- ============ שאלון התאמה ============ -->
-<section class="section form-section" id="form" aria-labelledby="form-title">
+<!-- ============ 10. שאלון התאמה ============ -->
+<section class="section form-section r-form" id="form" aria-labelledby="form-title">
   <div class="wrap wrap--narrow">
     <div class="form-intro">
-      <h2 class="h2" id="form-title">בואי נבדוק אם זה מתאים לך</h2>
-      <p class="lead">6 שאלות קצרות, ואנחנו ממשיכות בוואטסאפ</p>
-      <p>זה לוקח בערך דקה.<br>
-      התשובות מגיעות רק אליי, בדיסקרטיות.<br>
-      ככה אני מגיעה לשיחה כשאני כבר מכירה אותך קצת.</p>
+      <p class="r-kicker">שאלון התאמה</p>
+      <h2 class="r-h2" id="form-title">בואי נבדוק אם זה מתאים לך</h2>
+      <p class="r-lead">6 שאלות קצרות, ואנחנו ממשיכות בוואטסאפ</p>
+      <ol class="r-steps" aria-label="איך מצטרפים">
+        <li><b>שאלון קצר</b>בערך דקה, ישר כאן בדף</li>
+        <li><b>התשובות אליי בוואטסאפ</b>בלחיצה אחת, ההודעה כבר מוכנה</li>
+        <li><b>שיחת התאמה</b>מכירה אותך, עונה על כל שאלה, ונותנת לך את כל הפרטים</li>
+        <li><b>אם זה מתאים, מתחילות</b>המוצרים מגיעים אלייך, ואני בונה איתך את התפריט</li>
+      </ol>
+      <p class="r-form__note">התשובות מגיעות רק אליי, בדיסקרטיות. מילוי השאלון לא מחייב אותך בכלום.</p>
     </div>
 
     <form class="quiz" id="quiz" novalidate>
@@ -905,10 +625,21 @@
     טלפון ווואטסאפ: <a class="js-phone-link" href="tel:+972542559279" dir="ltr"><span class="js-phone">054-2559279</span></a></p>
   </div>
 </dialog>
+<!-- ============ הגדלת תמונה בלחיצה ============ -->
+<dialog class="lb" id="lightbox" aria-label="תמונה מוגדלת">
+  <button type="button" class="lb__close js-lb-close" aria-label="סגירה">×</button>
+  <button type="button" class="lb__nav lb__nav--prev js-lb-prev" aria-label="התמונה הקודמת"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+  <figure class="lb__fig">
+    <img class="lb__img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+    <figcaption class="lb__cap"></figcaption>
+  </figure>
+  <button type="button" class="lb__nav lb__nav--next js-lb-next" aria-label="התמונה הבאה"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+</dialog>
 <div class="sticky-cta" aria-hidden="true">
-  <a class="btn btn--wide" href="#form" tabindex="-1">אני רוצה לבדוק אם זה מתאים לי</a>
+  <a class="btn btn--wide" href="#form" tabindex="-1">גם אני רוצה להתחיל</a>
 </div>
 
+<script src="galleries.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
