@@ -333,6 +333,79 @@ if (document.body.classList.contains("page-thanks")) {
   });
 })();
 
+/* ===== אנימציות כניסה עדינות בגלילה (כבויות למי שביקשה להפחית אנימציות) ===== */
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function () {
+  const els = document.querySelectorAll("[data-reveal]");
+  if (reduceMotion || !("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
+  document.documentElement.classList.add("reveal-on");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  els.forEach((e) => io.observe(e));
+})();
+
+/* ===== קרוסלות האוכל והקינוחים: תנועה איטית ועדינה =====
+   עוצרת בנגיעה, בריחוף עם העכבר, בפוקוס ובכפתור העצירה. חצים והחלקה ידנית.
+   למי שביקשה להפחית אנימציות: לא זזה בכלל (רק ידנית). */
+document.querySelectorAll("[data-auto]").forEach((wrap) => {
+  const track = wrap.querySelector(".js-gallery, .m-auto__track");
+  if (!track) return;
+  // שכפול התמונות פעם אחת, כדי שהתנועה תהיה רציפה (העותקים מוסתרים מקוראי מסך ומהגדלה)
+  [...track.children].forEach((it) => {
+    const cl = it.cloneNode(true);
+    cl.setAttribute("aria-hidden", "true");
+    cl.classList.add("is-clone");
+    cl.querySelectorAll("button, a").forEach((x) => { x.tabIndex = -1; });
+    track.appendChild(cl);
+  });
+  const pauseBtn = wrap.querySelector(".auto__pause");
+  const prev = wrap.querySelector(".auto__prev");
+  const next = wrap.querySelector(".auto__next");
+  const speed = 0.35;
+  let paused = reduceMotion, hold = false, visible = true, timer = null, cur = 0;
+  const setBtn = () => {
+    if (!pauseBtn) return;
+    pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+    pauseBtn.setAttribute("aria-label", paused ? "הפעלת התנועה" : "עצירת התנועה");
+    pauseBtn.classList.toggle("is-paused", paused);
+  };
+  setBtn();
+  const half = () => track.scrollWidth / 2;
+  // ב-RTL scrollLeft שלילי. שומרות מיקום מדויק כי הדפדפן מעגל את scrollLeft
+  const wrapAround = () => {
+    const h = half();
+    if (Math.abs(track.scrollLeft) >= h) track.scrollLeft += h;
+    if (track.scrollLeft > 0) track.scrollLeft -= h;
+  };
+  const tick = () => {
+    if (!paused && !hold && visible) {
+      if (Math.abs(track.scrollLeft - cur) > 2) cur = track.scrollLeft;
+      cur -= speed;
+      track.scrollLeft = cur;
+      const h = half();
+      if (Math.abs(cur) >= h) { cur += h; track.scrollLeft = cur; }
+    }
+    requestAnimationFrame(tick);
+  };
+  if (!reduceMotion) requestAnimationFrame(tick);
+  const holdFor = (ms) => { hold = true; clearTimeout(timer); timer = setTimeout(() => { hold = false; }, ms); };
+  wrap.addEventListener("mouseenter", () => { hold = true; clearTimeout(timer); });
+  wrap.addEventListener("mouseleave", () => holdFor(400));
+  track.addEventListener("pointerdown", () => { hold = true; clearTimeout(timer); });
+  track.addEventListener("touchstart", () => { hold = true; clearTimeout(timer); }, { passive: true });
+  track.addEventListener("touchend", () => holdFor(3500), { passive: true });
+  track.addEventListener("pointerup", () => holdFor(3500));
+  wrap.addEventListener("focusin", () => { hold = true; });
+  wrap.addEventListener("focusout", () => holdFor(800));
+  track.addEventListener("scroll", wrapAround, { passive: true });
+  if (pauseBtn) pauseBtn.addEventListener("click", () => { paused = !paused; setBtn(); });
+  const step = () => { const f = track.querySelector(".car__item"); return f ? f.getBoundingClientRect().width + 16 : 260; };
+  if (prev) prev.addEventListener("click", () => { holdFor(3500); track.scrollBy({ left: step(), behavior: "smooth" }); });
+  if (next) next.addEventListener("click", () => { holdFor(3500); track.scrollBy({ left: -step(), behavior: "smooth" }); });
+  if ("IntersectionObserver" in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(wrap);
+});
+
 /* ===== קרוסלה: חצים, החלקה, מחוון התקדמות. בלי גלילה אוטומטית ===== */
 document.querySelectorAll("[data-car]").forEach((car) => {
   const track = car.querySelector(".car__track");
@@ -406,7 +479,13 @@ document.querySelectorAll("[data-car]").forEach((car) => {
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".zoom");
     if (!b || b.disabled || !b.querySelector("img")) return;
-    group = [...document.querySelectorAll('.zoom[data-group="' + b.dataset.group + '"]')].filter((x) => x.querySelector("img"));
+    const orig = b.closest(".is-clone") ? null : b;
+    group = [...document.querySelectorAll('.zoom[data-group="' + b.dataset.group + '"]')].filter((x) => x.querySelector("img") && !x.closest(".is-clone"));
+    if (!orig) { // לחיצה על עותק: פותחות את התמונה המקורית המקבילה
+      const all = [...b.closest(".js-gallery").querySelectorAll(".car__item")];
+      const i = all.indexOf(b.closest(".car__item")) % (all.length / 2);
+      b = group[i] || group[0];
+    }
     opener = b;
     show(group.indexOf(b));
     dlg.showModal();
