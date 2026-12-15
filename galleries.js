@@ -12,7 +12,7 @@
    לפני העלייה לאוויר: false.
    ===================================================================== */
 window.GALLERIES = {
-  showEmptySlots: true,
+  showEmptySlots: false,
 
   food: [
     { file: "01.jpg", hint: "אורז, קציצות וסלט", size: "big" },
