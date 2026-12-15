@@ -274,39 +274,27 @@ if (document.body.classList.contains("page-thanks")) {
   }
 }
 
-/* ===== גלריות האוכל והקינוחים: נבנות מהרשימה ב-galleries.js ===== */
+/* ===== גלריות האוכל והקינוחים + יום לדוגמה: נבנים מהרשימה ב-galleries.js ===== */
 (function () {
   const G = window.GALLERIES;
   if (!G) return;
   const dirs = { food: "images/food/", desserts: "images/desserts/" };
-  document.querySelectorAll(".js-gallery").forEach((box) => {
-    const key = box.dataset.gallery;
-    const label = box.dataset.label || "";
-    (G[key] || []).forEach((item, i) => {
+  document.querySelectorAll(".js-gallery").forEach((track) => {
+    const key = track.dataset.gallery;
+    const label = track.dataset.label || "";
+    (G[key] || []).forEach((item) => {
       const fig = document.createElement("figure");
-      fig.className = "mag__item" + (item.size ? " mag__item--" + item.size : "");
+      fig.className = "car__item";
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "zoom";
       btn.dataset.group = key;
       btn.setAttribute("aria-label", "הגדלת התמונה");
       const img = document.createElement("img");
-      img.loading = i < 2 ? "eager" : "lazy";
+      img.loading = "lazy";
       img.decoding = "async";
       img.alt = item.alt || item.caption || (item.hint ? label + ": " + item.hint : label);
-      img.addEventListener("error", () => {
-        if (!G.showEmptySlots) { fig.remove(); return; }
-        // תצוגה מקדימה: מקום ריק עם מספר וסוג התמונה
-        img.remove();
-        btn.disabled = true;
-        btn.removeAttribute("aria-label");
-        const ph = document.createElement("span");
-        ph.className = "mag__ph";
-        ph.innerHTML = "<b>תמונה " + (i + 1) + "</b><span></span><small></small>";
-        ph.querySelector("span").textContent = item.hint || "";
-        ph.querySelector("small").textContent = dirs[key] + item.file;
-        btn.appendChild(ph);
-      });
+      img.addEventListener("error", () => { fig.remove(); track.dispatchEvent(new Event("scroll")); });
       img.src = dirs[key] + item.file;
       btn.appendChild(img);
       fig.appendChild(btn);
@@ -315,47 +303,86 @@ if (document.body.classList.contains("page-thanks")) {
         cap.textContent = item.caption;
         fig.appendChild(cap);
       }
-      box.appendChild(fig);
+      track.appendChild(fig);
     });
   });
 
-  /* יום בתוכנית: 5 כרטיסים עם תמונה */
-  const dayList = document.querySelector(".js-day");
-  (G.day || []).forEach((item) => {
-    if (!dayList) return;
+  /* יום לדוגמה: 5 תמונות קטנות עם שם הארוחה */
+  const day = document.querySelector(".js-day");
+  if (day) (G.day || []).forEach((item) => {
     const li = document.createElement("li");
-    li.className = "r-dayline__item" + (item.main ? " is-main" : "");
-    const pic = document.createElement("div");
-    pic.className = "r-dayline__pic";
+    if (item.main) li.className = "is-main";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "zoom";
+    btn.dataset.group = "day";
+    btn.setAttribute("aria-label", "הגדלת התמונה: " + item.time);
     const img = document.createElement("img");
     img.loading = "lazy";
     img.decoding = "async";
     img.alt = item.time + ": " + item.title;
-    img.addEventListener("error", () => {
-      img.remove();
-      pic.classList.add("is-empty");
-      if (G.showEmptySlots) {
-        const ph = document.createElement("span");
-        ph.className = "mag__ph";
-        ph.innerHTML = "<span></span><small></small>";
-        ph.querySelector("span").textContent = "תמונה: " + item.title;
-        ph.querySelector("small").textContent = "images/day/" + item.file;
-        pic.appendChild(ph);
-      }
-    });
+    img.addEventListener("error", () => li.remove());
     img.src = "images/day/" + item.file;
-    pic.appendChild(img);
-    const txt = document.createElement("p");
-    txt.className = "r-dayline__txt";
-    txt.innerHTML = "<span></span><b></b>";
-    txt.querySelector("span").textContent = item.time;
-    txt.querySelector("b").textContent = item.title;
-    li.append(pic, txt);
-    dayList.appendChild(li);
+    btn.appendChild(img);
+    const t = document.createElement("span");
+    t.innerHTML = "<b></b>";
+    t.querySelector("b").textContent = item.time;
+    t.appendChild(document.createTextNode(item.title));
+    li.append(btn, t);
+    day.appendChild(li);
   });
 })();
 
-/* ===== הגדלת תמונה בלחיצה (גלריות, לפני ואחרי, צילומי מסך) ===== */
+/* ===== קרוסלה: חצים, החלקה, מחוון התקדמות. בלי גלילה אוטומטית ===== */
+document.querySelectorAll("[data-car]").forEach((car) => {
+  const track = car.querySelector(".car__track");
+  if (!track) return;
+  const mk = (cls, label, icon) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "car__btn " + cls;
+    b.setAttribute("aria-label", label);
+    b.innerHTML = '<svg aria-hidden="true"><use href="#i-back"/></svg>';
+    return b;
+  };
+  // בעברית: "הקודם" בצד ימין, "הבא" בצד שמאל
+  const prev = mk("car__btn--prev", "התמונות הקודמות");
+  const next = mk("car__btn--next", "התמונות הבאות");
+  const bar = document.createElement("div");
+  bar.className = "car__bar";
+  bar.setAttribute("aria-hidden", "true");
+  bar.innerHTML = "<span></span>";
+  car.append(prev, next, bar);
+  const fill = bar.firstChild;
+
+  const step = () => {
+    const item = track.querySelector(".car__item");
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const w = item ? item.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+    return Math.max(w, Math.floor(track.clientWidth / w) * w);
+  };
+  // scrollLeft ב-RTL הוא 0 בהתחלה ושלילי כשמתקדמים
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    const pos = Math.abs(track.scrollLeft);
+    const noScroll = max < 4;
+    car.classList.toggle("is-static", noScroll);
+    prev.disabled = pos < 4;
+    next.disabled = pos > max - 4;
+    const vis = noScroll ? 1 : track.clientWidth / track.scrollWidth;
+    fill.style.width = vis * 100 + "%";
+    fill.style.marginInlineStart = (noScroll ? 0 : (pos / max) * (1 - vis) * 100) + "%";
+  };
+  prev.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  next.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+  track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener("resize", update);
+  track.querySelectorAll("img").forEach((i) => i.addEventListener("load", update));
+  new MutationObserver(update).observe(track, { childList: true });
+  update();
+});
+
+/* ===== הגדלת תמונה בלחיצה (קרוסלות, סל המוצרים, סדנה, יום לדוגמה) ===== */
 (function () {
   const dlg = document.getElementById("lightbox");
   if (!dlg || typeof dlg.showModal !== "function") return;
@@ -379,8 +406,7 @@ if (document.body.classList.contains("page-thanks")) {
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".zoom");
     if (!b || b.disabled || !b.querySelector("img")) return;
-    group = [...document.querySelectorAll('.zoom[data-group="' + b.dataset.group + '"]')]
-      .filter((x) => !x.disabled && x.querySelector("img"));
+    group = [...document.querySelectorAll('.zoom[data-group="' + b.dataset.group + '"]')].filter((x) => x.querySelector("img"));
     opener = b;
     show(group.indexOf(b));
     dlg.showModal();
@@ -389,15 +415,13 @@ if (document.body.classList.contains("page-thanks")) {
   dlg.querySelector(".js-lb-close").addEventListener("click", () => dlg.close());
   dlg.querySelector(".js-lb-prev").addEventListener("click", () => show(idx - 1));
   dlg.querySelector(".js-lb-next").addEventListener("click", () => show(idx + 1));
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.classList.contains("lb__fig")) dlg.close(); });
   dlg.addEventListener("close", () => { if (opener) opener.focus({ preventScroll: true }); });
-  // מקלדת: בעברית "הבאה" היא שמאלה
   dlg.addEventListener("keydown", (e) => {
     if (dlg.classList.contains("is-single")) return;
     if (e.key === "ArrowLeft") show(idx + 1);
     if (e.key === "ArrowRight") show(idx - 1);
   });
-  // החלקה בטלפון
   let x0 = null;
   dlg.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   dlg.addEventListener("touchend", (e) => {
