@@ -268,15 +268,20 @@ body.r { background: var(--r-cream); color: var(--r-ink); font-size: 1.0625rem; 
   padding: clamp(20px, 4vw, 48px); border-radius: 28px; background: var(--r-blush);
 }
 .r-feature__photo { margin: 0; }
-.r-feature__photo .zoom { padding: 8px; background: #fff; border: 1px solid var(--r-gold); border-radius: 22px; }
-.r-feature__photo img { width: 100%; height: auto; border-radius: 15px; }
-.r-feature__photo .zoom::after { top: 18px; left: 18px; }
-.r-feature__photo figcaption { margin-top: 12px; text-align: center; font-size: .9rem; color: var(--r-rose-deep); font-weight: 600; }
-.r-feature__photo .r-slot { display: none; }
-.r-feature__photo.is-empty .zoom { cursor: default; aspect-ratio: 4 / 3; }
-.r-feature__photo.is-empty .zoom::after { display: none; }
-.r-feature__photo.is-empty .r-slot { display: grid; position: absolute; inset: 8px; place-content: center; gap: 6px; text-align: center; border: 1.5px dashed var(--r-gold); border-radius: 15px; color: var(--r-rose-deep); padding: 16px; }
-.r-slot small { direction: ltr; font-size: .72rem; opacity: .7; }
+.r-feature__photo { padding: 8px; background: #fff; border: 1px solid var(--r-gold); border-radius: 22px; }
+.r-feature__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.r-feature__grid .zoom { overflow: hidden; border-radius: 14px; }
+.r-feature__grid img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.r-feature__main { grid-column: 1 / -1; }
+.r-feature__main img { height: auto; object-fit: contain; }
+.r-feature__grid .zoom:not(.r-feature__main) { aspect-ratio: 1; }
+.r-feature__photo figcaption { margin: 10px 0 2px; text-align: center; font-size: .9rem; color: var(--r-rose-deep); font-weight: 600; }
+@media (min-width: 860px) {
+  .r-feature__grid { grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; }
+  .r-feature__main { grid-column: 1; grid-row: 1 / span 2; }
+  .r-feature__grid .zoom:not(.r-feature__main) { aspect-ratio: auto; min-height: 0; }
+  .r-feature__grid .zoom:not(.r-feature__main) img { position: absolute; inset: 0; }
+}
 .r-h2--sm { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); }
 .r-feature__text p:last-child { margin-bottom: 0; }
 @media (min-width: 860px) { .r-feature { grid-template-columns: 1.15fr .85fr; gap: 52px; } }

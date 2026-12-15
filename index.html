@@ -320,11 +320,17 @@
     <!-- הליווי וההדרכות השבועיות: הקולאז' מסדנת הסופגניות בזום. הקובץ: images/kitchen/zoom-collage.jpg -->
     <div class="r-feature">
       <figure class="r-feature__photo">
-        <button type="button" class="zoom" data-group="kitchen" aria-label="הגדלת התמונה">
-          <img src="images/kitchen/zoom-collage.jpg" alt="קולאז' מתוך סדנת הכנת סופגניות חלבון שאירן העבירה בזום" loading="lazy" decoding="async"
-               onerror="this.closest('figure').classList.add('is-empty');this.remove()">
-          <span class="r-slot" aria-hidden="true"><b>הקולאז' מסדנת הסופגניות בזום</b><small>images/kitchen/zoom-collage.jpg</small></span>
-        </button>
+        <div class="r-feature__grid">
+          <button type="button" class="zoom r-feature__main" data-group="kitchen" aria-label="הגדלת התמונה">
+            <img src="images/kitchen/zoom-collage.jpg" width="922" height="1550" alt="קולאז' מתוך סדנת הכנת סופגניות חלבון שאירן העבירה בזום" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="zoom" data-group="kitchen" aria-label="הגדלת התמונה">
+            <img src="images/kitchen/zoom-donuts.jpg" width="900" height="1588" alt="אירן מציגה צלחת סופגניות חלבון בסדנה בזום" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="zoom" data-group="kitchen" aria-label="הגדלת התמונה">
+            <img src="images/kitchen/zoom-plate.jpg" width="645" height="496" alt="סופגניות חלבון עם ציפוי שוקולד מתוך הסדנה בזום" loading="lazy" decoding="async">
+          </button>
+        </div>
         <figcaption>מתוך סדנת הכנת סופגניות חלבון שהעברתי בזום</figcaption>
       </figure>
       <div class="r-feature__text">
